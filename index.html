@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual ISES Toluca – Agosto 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde:       #1a6b3c;
+    --verde-med:   #25914f;
+    --verde-light: #e8f5ee;
+    --verde-pale:  #f2faf5;
+    --azul:        #1a4d7c;
+    --azul-med:    #2563a8;
+    --azul-light:  #e8f0fa;
+    --naranja:     #e07420;
+    --naranja-med: #f28c3a;
+    --naranja-light:#fff3e8;
+    --gris-dark:   #2d2d2d;
+    --gris-med:    #555;
+    --gris-light:  #f5f5f5;
+    --blanco:      #ffffff;
+    --sombra:      0 4px 20px rgba(0,0,0,0.08);
+    --sombra-hover:0 8px 32px rgba(0,0,0,0.14);
+    --radio:       10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: #f0f4f0;
+    color: var(--gris-dark);
+    line-height: 1.7;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, var(--verde) 0%, var(--azul) 100%);
+    color: var(--blanco);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 250px; height: 250px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .header-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 48px 32px 40px;
+    position: relative;
+    z-index: 1;
+  }
+  .header-badge {
+    display: inline-block;
+    background: var(--naranja);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+  }
+  header h1 {
+    font-size: clamp(26px, 5vw, 42px);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+  }
+  header h1 span { color: var(--naranja-med); }
+  header p.tagline {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: rgba(255,255,255,0.8);
+    max-width: 600px;
+  }
+
+  /* ── MISION / VISION ── */
+  .mv-grid {
+    max-width: 980px;
+    margin: 40px auto 0;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .mv-card {
+    background: var(--blanco);
+    border-radius: var(--radio);
+    padding: 28px 28px 24px;
+    box-shadow: var(--sombra);
+    border-top: 4px solid var(--verde);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .mv-card:hover { transform: translateY(-3px); box-shadow: var(--sombra-hover); }
+  .mv-card.vision { border-top-color: var(--azul); }
+  .mv-card h2 {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--verde);
+    margin-bottom: 12px;
+  }
+  .mv-card.vision h2 { color: var(--azul); }
+  .mv-card p {
+    font-size: 13.5px;
+    color: var(--gris-med);
+    font-family: 'Lora', serif;
+    line-height: 1.75;
+  }
+
+  /* ── ÍNDICE ── */
+  .section-wrapper {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+  .section-title {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--naranja);
+    margin-bottom: 6px;
+  }
+  .section-heading {
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 800;
+    color: var(--verde);
+    margin-bottom: 24px;
+    border-left: 5px solid var(--naranja);
+    padding-left: 14px;
+  }
+
+  .indice-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--blanco);
+    border-radius: var(--radio);
+    overflow: hidden;
+    box-shadow: var(--sombra);
+  }
+  .indice-table thead tr {
+    background: linear-gradient(90deg, var(--verde), var(--azul));
+    color: #fff;
+  }
+  .indice-table thead th {
+    padding: 14px 18px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .indice-table tbody tr {
+    border-bottom: 1px solid #eee;
+    transition: background .15s;
+  }
+  .indice-table tbody tr:hover { background: var(--verde-pale); }
+  .indice-table tbody tr:last-child { border-bottom: none; }
+  .indice-table td {
+    padding: 13px 18px;
+    font-size: 13.5px;
+  }
+  .indice-table td:first-child { font-weight: 600; color: var(--gris-dark); }
+  .indice-table td:nth-child(2) { color: var(--gris-med); font-size: 12.5px; }
+  .indice-table td:last-child {
+    text-align: center;
+    font-weight: 700;
+    color: var(--azul);
+  }
+  .plantel-tag {
+    display: inline-block;
+    background: var(--azul-light);
+    color: var(--azul);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  .fecha-tag {
+    display: inline-block;
+    background: var(--naranja-light);
+    color: var(--naranja);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 4px;
+  }
+
+  /* ── PROGRAMA CARDS ── */
+  .programa {
+    background: var(--blanco);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    margin-bottom: 32px;
+    overflow: hidden;
+    transition: box-shadow .2s;
+  }
+  .programa:hover { box-shadow: var(--sombra-hover); }
+
+  .programa-header {
+    background: linear-gradient(135deg, var(--verde) 0%, var(--verde-med) 100%);
+    color: #fff;
+    padding: 24px 28px 20px;
+    position: relative;
+  }
+  .programa-header.azul-header {
+    background: linear-gradient(135deg, var(--azul) 0%, var(--azul-med) 100%);
+  }
+  .programa-header.naranja-header {
+    background: linear-gradient(135deg, #b35a14 0%, var(--naranja) 100%);
+  }
+  .programa-header.verde-oscuro {
+    background: linear-gradient(135deg, #0f4027 0%, var(--verde) 100%);
+  }
+
+  .programa-tipo {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    opacity: .75;
+    margin-bottom: 6px;
+  }
+  .programa-nombre {
+    font-size: clamp(17px, 3vw, 22px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .programa-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+  }
+  .meta-chip {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-weight: 600;
+    backdrop-filter: blur(4px);
+  }
+
+  .programa-body { padding: 28px 28px 24px; }
+
+  .beneficios {
+    list-style: none;
+    margin-bottom: 28px;
+  }
+  .beneficios li {
+    padding: 7px 0 7px 24px;
+    position: relative;
+    font-size: 13.5px;
+    color: var(--gris-med);
+    border-bottom: 1px solid #f0f0f0;
+    line-height: 1.6;
+  }
+  .beneficios li:last-child { border-bottom: none; }
+  .beneficios li::before {
+    content: '›';
+    position: absolute;
+    left: 4px;
+    color: var(--naranja);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.3;
+  }
+
+  /* ── INFO GRID ── */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .info-block {
+    background: var(--gris-light);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .info-block h4 {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--verde);
+    margin-bottom: 8px;
+  }
+  .info-block ul {
+    list-style: none;
+    font-size: 13px;
+    color: var(--gris-med);
+  }
+  .info-block ul li { padding: 3px 0; }
+  .info-block ul li::before { content: '• '; color: var(--naranja); font-weight: 700; }
+
+  /* ── CUOTAS TABLE ── */
+  .cuotas-title {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--azul);
+    margin-bottom: 10px;
+  }
+  .cuotas-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 13px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+  .cuotas-table thead {
+    background: linear-gradient(90deg, var(--azul), var(--azul-med));
+    color: #fff;
+  }
+  .cuotas-table thead th {
+    padding: 10px 14px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .5px;
+  }
+  .cuotas-table tbody tr { border-bottom: 1px solid #eee; }
+  .cuotas-table tbody tr:nth-child(even) { background: var(--azul-light); }
+  .cuotas-table td {
+    padding: 10px 14px;
+    text-align: center;
+    font-weight: 600;
+    color: var(--gris-dark);
+  }
+  .cuotas-table td:first-child { text-align: left; font-weight: 700; color: var(--verde); }
+  .monto { color: var(--verde); font-weight: 700; }
+  .nota {
+    font-size: 12px;
+    color: var(--gris-med);
+    font-style: italic;
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: var(--naranja-light);
+    border-left: 3px solid var(--naranja);
+    border-radius: 0 6px 6px 0;
+  }
+
+  /* ── HORARIOS ── */
+  .horario-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .horario-pill {
+    background: var(--verde-light);
+    color: var(--verde);
+    border: 1.5px solid var(--verde-med);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  /* ── SEPARATOR ── */
+  .sep {
+    height: 3px;
+    background: linear-gradient(90deg, var(--verde), var(--naranja), var(--azul));
+    border-radius: 3px;
+    margin: 48px 0 0;
+    opacity: .3;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: linear-gradient(135deg, var(--gris-dark) 0%, #1a2a1a 100%);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 30px 24px;
+    font-size: 12.5px;
+    margin-top: 60px;
+  }
+  footer strong { color: var(--naranja-med); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .mv-grid { grid-template-columns: 1fr; }
+    .programa-body { padding: 20px 18px; }
+    .programa-header { padding: 20px 18px 16px; }
+    .info-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="header-badge">Toluca · Ciclo Agosto 2026</div>
+    <h1>Manual de<br><span>Opciones Educativas</span></h1>
+    <p class="tagline">Formando generaciones de éxito con compromiso ético institucional</p>
+  </div>
+</header>
+
+<!-- MISIÓN Y VISIÓN -->
+<div class="mv-grid">
+  <div class="mv-card">
+    <h2>Nuestra Misión</h2>
+    <p>Brindar educación de calidad a todos los sectores de la población, formando personas íntegras y libres, potenciando sus talentos, con igualdad de oportunidades, llevándolos al éxito a través del compromiso ético institucional, para que promuevan el desarrollo de la sociedad con genuina conciencia social.</p>
+  </div>
+  <div class="mv-card vision">
+    <h2>Nuestra Visión</h2>
+    <p>Consolidar al grupo ISES como una institución educativa de prestigio, que ofrezca carreras técnicas y formación continua, a través de un modelo educativo propio, actualizando los procesos administrativos, para continuar formando generaciones de éxito y manteniéndose a la vanguardia en el Estado de México.</p>
+  </div>
+</div>
+
+<!-- ÍNDICE -->
+<div class="section-wrapper">
+  <p class="section-title">Oferta académica</p>
+  <h2 class="section-heading">Opciones Educativas · Toluca</h2>
+
+  <table class="indice-table">
+    <thead>
+      <tr>
+        <th>Programa</th>
+        <th>Inicio de Clases</th>
+        <th>Pág.</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Maestría en Docencia en Educación Media Superior<br><span class="plantel-tag">Plantel Villada</span></td>
+        <td><span class="fecha-tag">Lunes 8 de septiembre</span></td>
+        <td>2</td>
+      </tr>
+      <tr>
+        <td>Licenciatura en Administración UAEMéx<br><span class="plantel-tag">Plantel Maquinita</span></td>
+        <td><span class="fecha-tag">Lunes 4 de agosto</span></td>
+        <td>4</td>
+      </tr>
+      <tr>
+        <td>Licenciatura en Contaduría UAEMéx<br><span class="plantel-tag">Plantel Maquinita</span></td>
+        <td><span class="fecha-tag">Lunes 4 de agosto</span></td>
+        <td>5</td>
+      </tr>
+      <tr>
+        <td>Licenciatura en Psicología con orientación clínica<br><span class="plantel-tag">Plantel Villada</span></td>
+        <td><span class="fecha-tag">Lunes 4 de agosto</span></td>
+        <td>7</td>
+      </tr>
+      <tr>
+        <td>Licenciatura en Pedagogía<br><span class="plantel-tag">Plantel Villada</span></td>
+        <td><span class="fecha-tag">Miércoles 13 de agosto</span></td>
+        <td>8</td>
+      </tr>
+      <tr>
+        <td>Licenciatura Ejecutiva en Psicología con orientación clínica<br><span class="plantel-tag">Plantel Villada</span></td>
+        <td><span class="fecha-tag">Sábado 30 de agosto</span></td>
+        <td>10</td>
+      </tr>
+      <tr>
+        <td>Licenciatura Ejecutiva en Pedagogía<br><span class="plantel-tag">Plantel Villada</span></td>
+        <td><span class="fecha-tag">Sábado 30 de agosto</span></td>
+        <td>11</td>
+      </tr>
+      <tr>
+        <td>Licenciatura Ejecutiva en Recursos Humanos<br><span class="plantel-tag">Plantel Villada</span></td>
+        <td><span class="fecha-tag">Sábado 30 de agosto</span></td>
+        <td>12</td>
+      </tr>
+      <tr>
+        <td>Licenciatura Ejecutiva en Administración<br><span class="plantel-tag">Plantel Maquinita</span></td>
+        <td><span class="fecha-tag">Sábado 30 de agosto</span></td>
+        <td>13</td>
+      </tr>
+      <tr>
+        <td>Licenciatura Ejecutiva en Derecho<br><span class="plantel-tag">Plantel Maquinita</span></td>
+        <td><span class="fecha-tag">Sábado 30 de agosto</span></td>
+        <td>14</td>
+      </tr>
+      <tr>
+        <td>Preparatoria Incorporada a la UAEMéx<br><span class="plantel-tag">Plantel Maquinita</span></td>
+        <td><span class="fecha-tag">Lunes 4 de agosto</span></td>
+        <td>16</td>
+      </tr>
+      <tr>
+        <td>Preparatoria Incorporada a la SEP<br><span class="plantel-tag">Plantel Bravo y Villada</span></td>
+        <td><span class="fecha-tag">Sábado 30 de agosto</span></td>
+        <td>18</td>
+      </tr>
+      <tr>
+        <td>Preparatoria Abierta<br><span class="plantel-tag">Plantel Bravo</span></td>
+        <td><span class="fecha-tag">Sábado 30 de agosto</span></td>
+        <td>21</td>
+      </tr>
+      <tr>
+        <td>Profesional Medio en Educación Preescolar<br><span class="plantel-tag">Plantel Bravo</span></td>
+        <td><span class="fecha-tag">Lunes 1 de septiembre</span></td>
+        <td>23</td>
+      </tr>
+      <tr>
+        <td>Curso de Inglés CELe<br><span class="plantel-tag">Plantel Villada y Maquinita</span></td>
+        <td><span class="fecha-tag">Sábado 16 de agosto</span></td>
+        <td>25</td>
+      </tr>
+      <tr>
+        <td>Curso de Preparación CENEVAL<br><span class="plantel-tag">Plantel Villada</span></td>
+        <td><span class="fecha-tag">Sábado 16 de agosto</span></td>
+        <td>28</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="sep"></div>
+
+  <!-- ── MAESTRÍA ── -->
+  <div class="programa" style="margin-top:48px;">
+    <div class="programa-header">
+      <div class="programa-tipo">Posgrado · Modalidad Virtual · RVOE SEP 20130146</div>
+      <div class="programa-nombre">Maestría en Docencia en Educación Media Superior</div>
+      <div class="programa-meta">
+        <span class="meta-chip">📍 Plantel Villada · Ixtlahuaca</span>
+        <span class="meta-chip">⏱ 22 meses</span>
+        <span class="meta-chip">🗓 Inicio: 8 de septiembre 2026</span>
+        <span class="meta-chip">100% flexible</span>
+      </div>
+    </div>
+    <div class="programa-body">
+      <ul class="beneficios">
+        <li>Permite al profesional de cualquier disciplina desarrollar habilidades vinculadas con las técnicas más actuales para nivel bachillerato.</li>
+        <li>Profesionaliza la práctica docente y amplía el abanico de posibilidades laborales, permitiendo incursionar acertadamente en la dinámica de profesor de asignatura de acuerdo con la especialidad profesional.</li>
+        <li>Desarrolla exponencialmente habilidades como: investigación, enseñanza–aprendizaje, manejo de grupos, análisis y reflexión, disciplina y conducta, desarrollo de planes de estudio y asesoría pertinente.</li>
+        <li>Profesores de primer nivel, todos con grado de Maestría o Doctorado.</li>
+        <li>Horarios 100% flexibles; asesoría semanal en tiempo real con el docente.</li>
+        <li>La titulación por tesis permite calificar para el ingreso a las mejores instituciones educativas del país, hacia el doctorado u otros posgrados.</li>
+        <li>Grupos reducidos para una educación más cercana y personalizada.</li>
+        <li><strong>Incluye titulación.</strong></li>
+      </ul>
+
+      <div class="info-grid">
+        <div class="info-block">
+          <h4>Requisitos</h4>
+          <ul>
+            <li>Título o cédula profesional (original y copia)</li>
+            <li>Acta de nacimiento certificada</li>
+            <li>Certificado de Licenciatura</li>
+            <li>CURP</li>
+            <li>4 fotografías infantil (blanco y negro)</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h4>Horarios</h4>
+          <div class="horario-grid">
+            <span class="horario-pill">100% Flexible</span>
+            <span class="horario-pill">Asesoría semanal (opcional)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cuotas-title">Cuotas</div>
+      <table class="cuotas-table">
+        <thead>
+          <tr><th>Inscripción</th><th>22 Pagos</th><th>Diversos Administrativos (Anual)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="monto">$2,000.00</td>
+            <td class="monto">$3,000.00 / $2,000.00</td>
+            <td class="monto">$740.00</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="nota">34% de Beca disponible · Incluye titulación</div>
+    </div>
+  </div>
+
+  <!-- ── LICENCIATURAS UAEMEX ── -->
+  <div class="programa">
+    <div class="programa-header azul-header">
+      <div class="programa-tipo">Licenciatura Escolarizada · UAEMéx · Incorporación 216</div>
+      <div class="programa-nombre">Licenciatura en Administración</div>
+      <div class="programa-meta">
+        <span class="meta-chip">📍 Plantel Maquinita</span>
+        <span class="meta-chip">⏱ 4 años y medio (9 semestres)</span>
+        <span class="meta-chip">🗓 Inicio: 4 de agosto 2026</span>
+      </div>
+    </div>
+    <div class="programa-body">
+      <ul class="beneficios">
+        <li>Compatible con maestrías, diplomados y doctorados; múltiples áreas de especialización.</li>
+        <li>Perfil directivo o gerencial: habilidades de liderazgo de grupos de trabajo y organizaciones empresariales.</li>
+        <li>Amplio campo laboral con excelente remuneración; baja tasa de desempleo en el sector.</li>
+        <li>Formación adaptada a las tendencias tecnológicas actuales; no será un profesional obsoleto.</li>
+        <li>Posibilidad de trabajo independiente: consultoría, asesoría a inversores y estudios de viabilidad empresarial.</li>
+        <li>Forma profesionales íntegros con habilidades de liderazgo y comprensión profunda del ámbito empresarial.</li>
+      </ul>
+      <div class="info-grid">
+        <div class="info-block">
+          <h4>Requisitos</h4>
+          <ul>
+            <li>Acta de nacimiento certificada (original y copia, tamaño carta)</li>
+            <li>Certificado total de Bachillerato</li>
+            <li>Certificado total de Secundaria</li>
+            <li>4 fotografías infantil recientes (b/n)</li>
+            <li>CURP</li>
+            <li>Cambio de plantel: trayectoria académica y pago de derechos</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h4>Horarios · Lunes a Viernes</h4>
+          <div class="horario-grid">
+            <span class="horario-pill">Matutino: 7:00–12:40 hrs.</span>
+          </div>
+        </div>
+      </div>
+      <div class="cuotas-title">Cuotas</div>
+      <table class="cuotas-table">
+        <thead>
+          <tr><th>Turno / Semestre</th><th>Cambio de Plantel</th><th>Preinscripción</th><th>Inscripción</th><th>Colegiatura</th><th>Seguro Escolar</th><th>Diversos Admin.</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1° Matutino</td>
+            <td>—</td>
+            <td class="monto">$960.00</td>
+            <td class="monto">$1,600.00</td>
+            <td class="monto">$2,200.00</td>
+            <td class="monto">$400.00</td>
+            <td class="monto">$400.00</td>
+          </tr>
+          <tr>
+            <td>3°, 5° Matutino</td>
+            <td class="monto">$3,250.00</td>
+            <td>—</td>
+            <td class="monto">$1,600.00</td>
+            <td class="monto">$2,400.00</td>
+            <td class="monto">$400.00</td>
+            <td class="monto">$400.00</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="nota">Inscripciones abiertas: 1°, 3°, 5° semestre</div>
+    </div>
+  </div>
+
+  <div class="programa">
+    <div class="programa-header azul-header">
+      <div class="programa-tipo">Licenciatura Escolarizada · UAEMéx · Incorporación 217</div>
+      <div class="programa-nombre">Licenciatura en Contaduría</div>
+      <div class="programa-meta">
+        <span class="meta-chip">📍 Plantel Maquinita</span>
+        <span class="meta-chip">⏱ 4 años y medio (9 semestres)</span>
+        <span class="meta-chip">🗓 Inicio: 4 de agosto 2026</span>
+      </div>
+    </div>
+    <div class="programa-body">
+      <ul class="beneficios">
+        <li>Autonomía y poder de decisión: posibilidad de trabajar en empresa o de forma independiente.</li>
+        <li>Variedad de oportunidades: sector público, privado, instituciones académicas y consultoría independiente.</li>
+        <li>Buenos salarios y alta demanda laboral; todas las organizaciones requieren contadores especializados.</li>
+        <li>Perfil gerencial: posibilidad de desempeñarse en los más altos niveles de cualquier organización.</li>
+        <li>Contribución al desarrollo económico regional desde el sector público o privado.</li>
+      </ul>
+      <div class="info-grid">
+        <div class="info-block">
+          <h4>Requisitos</h4>
+          <ul>
+            <li>Acta de nacimiento certificada</li>
+            <li>Certificado total de Bachillerato</li>
+            <li>Certificado total de Secundaria</li>
+            <li>4 fotografías infantil recientes (b/n)</li>
+            <li>CURP</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h4>Horarios · Lunes a Viernes</h4>
+          <div class="horario-grid">
+            <span class="horario-pill">Matutino: 7:00–12:40 hrs.</span>
+          </div>
+        </div>
+      </div>
+      <div class="cuotas-title">Cuotas</div>
+      <table class="cuotas-table">
+        <thead>
+          <tr><th>Turno / Semestre</th><th>Cambio de Plantel</th><th>Preinscripción</th><th>Inscripción</th><th>Colegiatura</th><th>Seguro Escolar</th><th>Diversos Admin.</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1° Matutino</td>
+            <td>—</td>
+            <td class="monto">$960.00</td>
+            <td class="monto">$1,600.00</td>
+            <td class="monto">$2,200.00</td>
+            <td class="monto">$400.00</td>
+            <td class="monto">$400.00</td>
+          </tr>
+          <tr>
+            <td>3°, 5° Matutino</td>
+            <td class="monto">$3,250.00</td>
+            <td>—</td>
+            <td class="monto">$1,600.00</td>
+            <td class="monto">$2,400.00</td>
+            <td class="monto">$400.00</td>
+            <td class="monto">$400.00</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="nota">Inscripciones abiertas: 1°, 3°, 5° semestre</div>
+    </div>
+  </div>
+
+  <!-- ── PSICOLOGÍA ESCOLARIZADA ── -->
+  <div class="programa">
+    <div class="programa-header verde-oscuro">
+      <div class="programa-tipo">Licenciatura Escolarizada · 4 años</div>
+      <div class="programa-nombre">Licenciatura en Psicología con Orientación Clínica</div>
+      <div class="programa-meta">
+        <span class="meta-chip">📍 Plantel Villada</span>
+        <span class="meta-chip">⏱ 4 años</span>
+        <span class="meta-chip">🗓 Inicio: 4 de agosto 2026</span>
+      </div>
+    </div>
+    <div class="programa-body">
+      <ul class="beneficios">
+        <li>Una de las carreras más versátiles; tiene cabida en salud, educación, gobierno, seguridad, industria y empresa.</li>
+        <li>Prácticas profesionales desde 2° semestre con instituciones vinculadas; alta estadística de empleabilidad y más de 3 años de experiencia al egresar.</li>
+        <li>Posibilidad de autoempleo y desarrollo de empresas dirigidas al desarrollo humano, para todas las edades.</li>
+        <li>Amplio espectro de posibilidades de investigación como ciencia moderna.</li>
+        <li>Habilidades desarrolladas: enseñanza–aprendizaje, manejo de grupos, inteligencia emocional, diagnóstico e intervención, selección de personal y lenguaje corporal.</li>
+        <li>80% de profesores con maestría y/o doctorado. Grupos reducidos.</li>
+        <li>Modalidades de titulación: Ceneval y Tesis.</li>
+      </ul>
+      <div class="info-grid">
+        <div class="info-block">
+          <h4>Requisitos</h4>
+          <ul>
+            <li>Acta de nacimiento certificada</li>
+            <li>CURP (original y copia)</li>
+            <li>Certificado total de Bachillerato o constancia oficial con promedio</li>
+            <li>4 fotografías infantil recientes (b/n)</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h4>Horarios · Lunes a Viernes</h4>
+          <div class="horario-grid">
+            <span class="horario-pill">7:00–15:00 hrs.</span>
+          </div>
+        </div>
+      </div>
+      <div class="cuotas-title">Cuotas</div>
+      <table class="cuotas-table">
+        <thead>
+          <tr><th>Semestre</th><th>Inscripción</th><th>Colegiatura Mensual</th><th>Colegiatura con Beca</th><th>Seguro Escolar (sem.)</th><th>Diversos Admin. (sem.)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1°–6°</td>
+            <td class="monto">$1,600.00</td>
+            <td class="monto">$2,000.00</td>
+            <td class="monto">$1,850.00</td>
+            <td class="monto">$400.00</td>
+            <td class="monto">$400.00</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="nota">Reinscripción semestral</div>
+    </div>
+  </div>
+
+  <!-- ── PEDAGOGÍA ESCOLARIZADA ── -->
+  <div class="programa">
+    <div class="programa-header verde-oscuro">
+      <div class="programa-tipo">Licenciatura Escolarizada · 4 años</div>
+      <div class="programa-nombre">Licenciatura en Pedagogía</div>
+      <div class="programa-meta">
+        <span class="meta-chip">📍 Plantel Villada</span>
+        <span class="meta-chip">⏱ 4 años</span>
+        <span class="meta-chip">🗓 Inicio: Miércoles 13 de agosto 2026</span>
+      </div>
+    </div>
+    <div class="programa-body">
+      <ul class="beneficios">
+        <li>Capacidad de innovar y desarrollar programas educativos en todos los niveles: preescolar, primaria, secundaria, preparatoria, profesional y posgrado.</li>
+        <li>Alta estadística de empleabilidad; centros educativos locales avalan el profesionalismo de los egresados.</li>
+        <li>Áreas de trabajo muy variadas: docencia, elaboración de programas académicos, dirección de centros educativos, material didáctico y capacitación.</li>
+        <li>Habilidades desarrolladas: investigación, enseñanza–aprendizaje, análisis y reflexión, administración educativa, reformas y planes de estudio.</li>
+        <li>80% de profesores con maestría y/o doctorado. Grupos reducidos.</li>
+        <li>Modalidades de titulación: Ceneval y Tesis. Servicio social: 480 horas con convenios institucionales.</li>
+      </ul>
+      <div class="info-grid">
+        <div class="info-block">
+          <h4>Requisitos</h4>
+          <ul>
+            <li>Acta de nacimiento certificada</li>
+            <li>CURP (original y copia)</li>
+            <li>Certificado total de Bachillerato o constancia oficial</li>
+            <li>4 fotografías infantil recientes (b/n)</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h4>Horarios · Lunes a Viernes</h4>
+          <div class="horario-grid">
+            <span class="horario-pill">7:00–15:00 hrs.</span>
+          </div>
+        </div>
+      </div>
+      <div class="cuotas-title">Cuotas</div>
+      <table class="cuotas-table">
+        <thead>
+          <tr><th>Semestre</th><th>Inscripción</th><th>Colegiatura Mensual</th><th>Colegiatura con Beca</th><th>Seguro Escolar (sem.)</th><th>Diversos Admin. (sem.)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1°–6°</td>
+            <td class="monto">$1,600.00</td>
+            <td class="monto">$2,000.00</td>
+            <td class="monto">$1,850.00</td>
+            <td class="monto">$400.00</td>
+            <td class="monto">$400.00</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="nota">Reinscripción semestral</div>
+    </div>
+  </div>
+
+  <!-- ── LICENCIATURAS EJECUTIVAS ── -->
+  <div class="programa">
+    <div class="programa-header naranja-header">
+      <div class="programa-tipo">Licenciaturas Ejecutivas · Modalidad Sábatina · 38 meses</div>
+      <div class="programa-nombre">Psicología · Pedagogía · Recursos Humanos · Administración · Derecho</div>
+      <div class="programa-meta">
+        <span class="meta-chip">📍 Villada (Psi, Ped, RRHH) · Maquinita (Adm, Der)</span>
+        <span class="meta-chip">🗓 Inicio: Sábado 30 de agosto 2026</span>
+      </div>
+    </div>
+    <div class="programa-body">
+      <ul class="beneficios">
+        <li>El estudiante trabaja sin dejar de estudiar, en un tiempo mucho menor que una carrera semestral convencional.</li>
+        <li>Las prácticas profesionales se liberan con el mismo empleo del alumno.</li>
+        <li>Servicio social: ISES tiene convenios con fundaciones, ONG, gobierno municipal, estatal y federal.</li>
+        <li>80% de profesores con maestría y/o doctorado. Grupos reducidos.</li>
+        <li>Modalidades de titulación: Ceneval, Memoria Laboral y Tesis.</li>
+        <li><strong>Recursos Humanos:</strong> campo laboral en todas las organizaciones públicas y privadas; posibilidad de outsourcing y consultoría de personal.</li>
+        <li><strong>Administración:</strong> múltiples áreas de especialización; compatible con maestrías y doctorados.</li>
+        <li><strong>Derecho:</strong> conocimiento completo del marco jurídico nacional; alta demanda en organizaciones e instituciones.</li>
+      </ul>
+      <div class="info-grid">
+        <div class="info-block">
+          <h4>Requisitos</h4>
+          <ul>
+            <li>Acta de nacimiento certificada (original y copia)</li>
+            <li>CURP (original y copia)</li>
+            <li>Certificado total de Bachillerato</li>
+            <li>4 fotografías infantil recientes (b/n)</li>
+            <li>Constancia laboral especificando área y funciones (1 año para presentarla)</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h4>Horarios</h4>
+          <div class="horario-grid">
+            <span class="horario-pill">Sábados: 8:00–18:00 hrs.</span>
+          </div>
+        </div>
+      </div>
+      <div class="cuotas-title">Cuotas</div>
+      <table class="cuotas-table">
+        <thead>
+          <tr><th>Inscripción</th><th>Cuatrimestre 1°</th><th>Beca (12 meses)</th><th>Seguro Escolar (sem.)</th><th>Diversos Admin. (sem.)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="monto">$1,540.00</td>
+            <td class="monto">26 pagos de $1,900.00</td>
+            <td class="monto">$1,650.00</td>
+            <td class="monto">$400.00</td>
+            <td class="monto">$400.00</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="nota">Reinscripción cada 6 meses</div>
+    </div>
+  </div>
+
+  <!-- ── PREPARATORIA UAEMéx ── -->
+  <div class="programa">
+    <div class="programa-header">
+      <div class="programa-tipo">Preparatoria Incorporada · UAEMéx · 3 años</div>
+      <div class="programa-nombre">Preparatoria UAEMéx</div>
+      <div class="programa-meta">
+        <span class="meta-chip">📍 Plantel Maquinita</span>
+        <span class="meta-chip">⏱ 3 años</span>
+        <span class="meta-chip">🗓 Inicio: Lunes 4 de agosto 2026</span>
+      </div>
+    </div>
+    <div class="programa-body">
+      <ul class="beneficios">
+        <li>Miembro del Padrón de Calidad del Sistema Nacional de Educación Media Superior.</li>
+        <li>Docentes acreditados a nivel nacional por la ANUIES; alto estándar de calidad académica.</li>
+        <li>Acreditaciones oficiales en tecnología (Word, Excel, PowerPoint) avaladas por el Centro Internacional de Investigación del Grupo Educare y la STPS.</li>
+        <li>Inglés con acreditación CELe los 6 semestres; nivel superior certificado.</li>
+        <li>Acreditaciones en Valores (6) y Competencias Profesionales (6).</li>
+        <li>Taller gratuito de preparación para ingreso a nivel superior.</li>
+        <li>Diagnóstico vocacional gratuito EVAPEM (38 rasgos evaluados).</li>
+        <li>Talleres informativos para padres de familia y comunicación oportuna sobre el desempeño académico.</li>
+      </ul>
+      <div class="info-grid">
+        <div class="info-block">
+          <h4>Requisitos</h4>
+          <ul>
+            <li>Acta de nacimiento certificada (original y copia, tamaño carta)</li>
+            <li>Certificado total de Secundaria</li>
+            <li>4 fotografías infantil recientes (b/n)</li>
+            <li>CURP (original y copia)</li>
+            <li>Certificado médico con tipo de sangre</li>
+            <li>Cambio de plantel: trayectoria académica y derechos</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h4>Horarios · Lunes a Viernes</h4>
+          <div class="horario-grid">
+            <span class="horario-pill">Matutino: 7:00–14:40 hrs.</span>
+            <span class="horario-pill">Vespertino: 13:10–19:30 hrs.</span>
+            <span class="horario-pill">Sábado: 8:00–12:30 hrs.</span>
+          </div>
+        </div>
+      </div>
+      <div class="cuotas-title">Cuotas</div>
+      <table class="cuotas-table">
+        <thead>
+          <tr><th>Turno / Semestre</th><th>Cambio de Plantel</th><th>Preinscripción</th><th>Inscripción</th><th>Colegiatura</th><th>Seguro Escolar</th><th>Diversos Admin.</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Matutino 1°</td>
+            <td>—</td>
+            <td class="monto">$960.00</td>
+            <td class="monto">$1,600.00</td>
+            <td class="monto">$2,000.00</td>
+            <td class="monto">$400.00</td>
+            <td class="monto">$400.00</td>
+          </tr>
+          <tr>
+            <td>Matutino 3°, 5°</td>
+            <td class="monto">$3,250.00</td>
+            <td>—</td>
+            <td class="monto">$1,600.00</td>
+            <td class="monto">$2,100.00</td>
+            <td class="monto">$400.00</td>
+            <td class="monto">$400.00</td>
+          </tr>
+          <tr>
+            <td>Vespertino 1°</td>
+            <td>—</td>
+            <td class="monto">$960.00</td>
+            <td class="monto">$1,600.00</td>
+            <td class="monto">$1,400.00</td>
+            <td class="monto">$400.00</td>
+            <td class="monto">$400.00</td>
+          </tr>
+          <tr>
+            <td>Vespertino 3°, 5°</td>
+            <td class="monto">$3,250.00</td>
+            <td>—</td>
+            <td class="monto">$1,600.00</td>
+            <td class="monto">$1,500.00</td>
+            <td class="monto">$400.00</td>
+            <td class="monto">$400.00</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="nota">Inscripciones abiertas: 1°, 3°, 5° semestre</div>
+    </div>
+  </div>
+
+  <!-- ── PREPARATORIA SEP ── -->
+  <div class="programa">
+    <div class="programa-header">
+      <div class="programa-tipo">Preparatoria Incorporada · SEP · 3 años</div>
+      <div class="programa-nombre">Preparatoria SEP (Toluca)</div>
+      <div class="programa-meta">
+        <span class="meta-chip">📍 Plantel Bravo · Plantel Villada</span>
+        <span class="meta-chip">⏱ 3 años</span>
+        <span class="meta-chip">🗓 Inicio: Sábado 30 de agosto 2026</span>
+      </div>
+    </div>
+    <div class="programa-body">
+      <ul class="beneficios">
+        <li>Seguridad en la escuela, tutorías grupales y acompañamiento continuo.</li>
+        <li>Semestres continuos con inglés los 6 semestres.</li>
+        <li>Comunicación constante con padres de familia.</li>
+        <li>Validación de estudios de semestres anteriores de cualquier plan de estudios.</li>
+        <li>Posibilidad de estudiar bachillerato y carrera técnica al mismo tiempo.</li>
+        <li>Especialistas en acompañamiento de Preparatoria; excelente ubicación.</li>
+      </ul>
+      <div class="info-grid">
+        <div class="info-block">
+          <h4>Requisitos</h4>
+          <ul>
+            <li>Acta de nacimiento certificada (original y 2 copias)</li>
+            <li>Certificado de Secundaria (original y 2 copias)</li>
+            <li>2 copias de la CURP</li>
+            <li>Certificado médico con tipo de sangre</li>
+            <li>6 fotografías infantil (b/n, papel mate, frente y orejas descubiertas, camisa/blusa blanca)</li>
+            <li>Alumnos de otras instituciones: certificado parcial · Alumnos CONALEP: historial académico</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h4>Horarios · Lunes a Viernes</h4>
+          <div class="horario-grid">
+            <span class="horario-pill">Villada Matutino: 7:00–13:30 hrs.</span>
+            <span class="horario-pill">Bravo Matutino: 7:20–14:40 hrs.</span>
+          </div>
+        </div>
+      </div>
+      <div class="cuotas-title">Cuotas — Plantel Bravo</div>
+      <table class="cuotas-table">
+        <thead>
+          <tr><th>Turno / Semestre</th><th>Colegiatura Normal</th><th>% Beca</th><th>Colegiatura con Beca</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Matutino 1° y 2°</td><td class="monto">$1,600.00</td><td>6%</td><td class="monto">$1,500.00</td></tr>
+          <tr><td>Matutino 4°, 5° y 6°</td><td class="monto">$1,700.00</td><td>N/A</td><td>—</td></tr>
+          <tr><td>Vespertino 2°</td><td class="monto">$1,200.00</td><td>N/A</td><td>—</td></tr>
+          <tr><td>Vespertino 4°, 6°</td><td class="monto">$1,300.00</td><td>N/A</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:12px;" class="cuotas-title">Cuotas — Plantel Villada</div>
+      <table class="cuotas-table">
+        <thead>
+          <tr><th>Turno / Semestre</th><th>Colegiatura Normal</th><th>% Beca</th><th>Colegiatura con Beca</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Matutino 2°</td><td class="monto">$1,600.00</td><td>6%</td><td class="monto">$1,500.00</td></tr>
+          <tr><td>Matutino 3°, 5°, 6°</td><td class="monto">$1,700.00</td><td>N/A</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <div class="nota">Inscripción: $1,400.00 · Diversos Administrativos: $400.00 · Seguro Escolar: $400.00</div>
+    </div>
+  </div>
+
+  <!-- ── PREPARATORIA ABIERTA ── -->
+  <div class="programa">
+    <div class="programa-header azul-header">
+      <div class="programa-tipo">Preparatoria Abierta · SEP · 1 año 8 meses</div>
+      <div class="programa-nombre">Preparatoria Abierta</div>
+      <div class="programa-meta">
+        <span class="meta-chip">📍 Plantel Bravo</span>
+        <span class="meta-chip">⏱ 1 año 8 meses</span>
+        <span class="meta-chip">🗓 Inicio: Sábado 30 de agosto 2026</span>
+      </div>
+    </div>
+    <div class="programa-body">
+      <ul class="beneficios">
+        <li>El estudiante decide el ritmo de avance y el orden para acreditar asignaturas según sus conocimientos previos.</li>
+        <li>Compatible con trabajo u otras actividades simultáneas.</li>
+        <li>El Certificado lo emite la SEP con validez oficial en todo el país; permite estudiar cualquier Licenciatura.</li>
+        <li>Sin límite de edad para el ingreso y sin tiempo máximo para concluir los estudios.</li>
+        <li>La institución realiza todos los trámites administrativos sin costo (inscripción, materias, calificaciones).</li>
+        <li>Se imparte clase, no asesoría.</li>
+      </ul>
+      <div class="info-grid">
+        <div class="info-block">
+          <h4>Requisitos</h4>
+          <ul>
+            <li>Acta de nacimiento certificada (original y copia)</li>
+            <li>CURP (original y copia)</li>
+            <li>Copia de credencial INE</li>
+            <li>Certificado de Secundaria (original y copia)</li>
+            <li>6 fotografías infantil (b/n, papel mate, sin brillo, camisa/blusa blanca)</li>
+            <li>Constancia domiciliaria (recibo de teléfono, luz o agua)</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h4>Horarios</h4>
+          <div class="horario-grid">
+            <span class="horario-pill">Sábados: 8:00–16:00 hrs.</span>
+          </div>
+        </div>
+      </div>
+      <div class="cuotas-title">Cuotas — Plantel Bravo</div>
+      <table class="cuotas-table">
+        <thead>
+          <tr><th>Semestre</th><th>Inscripción</th><th>Colegiatura Bisemanal</th><th>Diversos Administrativos</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1°</td>
+            <td class="monto">$700.00</td>
+            <td class="monto">$750.00</td>
+            <td class="monto">$400.00</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── PROFESIONAL MEDIO ── -->
+  <div class="programa">
+    <div class="programa-header naranja-header">
+      <div class="programa-tipo">Profesional Medio · SEP · Acuerdo 21012000000000L/021/2019</div>
+      <div class="programa-nombre">Educación Preescolar</div>
+      <div class="programa-meta">
+        <span class="meta-chip">📍 Plantel Bravo</span>
+        <span class="meta-chip">⏱ 2 años</span>
+        <span class="meta-chip">🗓 Inicio: Lunes 1 de septiembre 2026</span>
+        <span class="meta-chip">Obtiene Título</span>
+      </div>
+    </div>
+    <div class="programa-body">
+      <ul class="beneficios">
+        <li>Desarrolla competencias para trabajar en salón de clases de preescolar o guardería.</li>
+        <li>Trabajo con niños de 0 a 6 años en los aspectos psicológicos, pedagógicos y de desarrollo.</li>
+        <li>Al terminar obtienes Título (Tesis y Examen Recepcional).</li>
+      </ul>
+      <div class="info-grid">
+        <div class="info-block">
+          <h4>Requisitos</h4>
+          <ul>
+            <li>Acta de nacimiento certificada (original y copia)</li>
+            <li>CURP (original y copia)</li>
+            <li>Certificado de Secundaria (original y copia)</li>
+            <li>6 fotografías infantil (b/n, papel mate)</li>
+            <li>Certificado Médico (expedido por instancia pública)</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h4>Horarios · Lunes a Viernes</h4>
+          <div class="horario-grid">
+            <span class="horario-pill">9:00–12:30 hrs.</span>
+          </div>
+        </div>
+      </div>
+      <div class="cuotas-title">Cuotas — Plantel Bravo</div>
+      <table class="cuotas-table">
+        <thead>
+          <tr><th>Inscripción</th><th>Colegiatura Mensual</th><th>Diversos Administrativos</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="monto">$750.00</td>
+            <td class="monto">$1,450.00</td>
+            <td class="monto">$400.00</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── INGLÉS CELe ── -->
+  <div class="programa">
+    <div class="programa-header azul-header">
+      <div class="programa-tipo">Curso de Inglés · Metodología CELe UAEMéx</div>
+      <div class="programa-nombre">Curso de Inglés CELe</div>
+      <div class="programa-meta">
+        <span class="meta-chip">📍 Plantel Villada y Maquinita</span>
+        <span class="meta-chip">🗓 Inicio: Sábado 16 de agosto 2026</span>
+        <span class="meta-chip">Niños · Adolescentes · Adultos</span>
+      </div>
+    </div>
+    <div class="programa-body">
+      <ul class="beneficios">
+        <li>Desarrolla 5 habilidades: hablar, escribir, escuchar, leer y gramática.</li>
+        <li>Aumenta la autoestima y la confianza en la comunicación internacional.</li>
+        <li>Multiplica perspectivas de empleabilidad: las grandes empresas globales requieren inglés.</li>
+        <li>Facilita el disfrute del viaje y el acceso a la cultura de otros países.</li>
+        <li>Amplía la red social y crea lazos con personas de otras culturas.</li>
+        <li>Examen de ubicación disponible (costo $500 por derechos).</li>
+        <li>Constancia de acreditación a partir del 4° Nivel (solo adultos).</li>
+      </ul>
+      <div class="info-grid">
+        <div class="info-block">
+          <h4>Requisitos</h4>
+          <ul>
+            <li>Acta de nacimiento certificada (original y copia)</li>
+            <li>Constancia de estudios actualizada</li>
+            <li>2 fotografías infantil (b/n)</li>
+            <li>CURP (original y copia)</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h4>Horarios</h4>
+          <div class="horario-grid">
+            <span class="horario-pill">Sábados: 9:00–14:00 hrs.</span>
+          </div>
+          <p style="margin-top:10px; font-size:12px; color:var(--gris-med);">Plantel Maquinita y Villada</p>
+        </div>
+      </div>
+      <div class="cuotas-title">Cuotas</div>
+      <table class="cuotas-table">
+        <thead>
+          <tr><th>Inscripción</th><th>1er. Pago</th><th>2do. Pago</th><th>3er. Pago</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="monto">$850.00</td>
+            <td class="monto">$1,100.00</td>
+            <td class="monto">$1,100.00</td>
+            <td class="monto">$1,100.00</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="nota">Al inicio de semestre se entregará el calendario escolar con las fechas de pago.</div>
+    </div>
+  </div>
+
+  <!-- ── CENEVAL ── -->
+  <div class="programa">
+    <div class="programa-header naranja-header">
+      <div class="programa-tipo">Curso de Preparación · CENEVAL</div>
+      <div class="programa-nombre">Curso de Preparación CENEVAL</div>
+      <div class="programa-meta">
+        <span class="meta-chip">📍 Plantel Villada</span>
+        <span class="meta-chip">⏱ 10 sesiones · Sábados y Domingos</span>
+        <span class="meta-chip">🗓 Inicio: Sábado 16 de agosto 2026</span>
+      </div>
+    </div>
+    <div class="programa-body">
+      <ul class="beneficios">
+        <li>Obtén tu Certificado de Preparatoria en muy poco tiempo sin dejar de trabajar.</li>
+        <li>La institución se encarga de tu inscripción; sin trámites de tu parte.</li>
+        <li>Examen de práctica disponible.</li>
+        <li>Tu pago es válido hasta que pases el examen.</li>
+        <li>Duración: 10 sesiones (sábados y domingos).</li>
+        <li>Sede de examen: Ciudad de México.</li>
+      </ul>
+      <div class="info-grid">
+        <div class="info-block">
+          <h4>Requisitos</h4>
+          <ul>
+            <li>Acta de nacimiento certificada (original y copia)</li>
+            <li>CURP (original y copia)</li>
+            <li>Credencial INE (copia)</li>
+            <li>2 fotografías infantil recientes (b/n)</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h4>Horarios</h4>
+          <div class="horario-grid">
+            <span class="horario-pill">Sábados: 7:00–17:00 hrs.</span>
+            <span class="horario-pill">Domingos: 8:00–13:00 hrs.</span>
+          </div>
+        </div>
+      </div>
+      <div class="cuotas-title">Cuotas</div>
+      <table class="cuotas-table">
+        <thead>
+          <tr><th>Inscripción</th><th>1er. Pago</th><th>2do. Pago</th><th>Cuota en Una Exhibición</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="monto">$900.00</td>
+            <td class="monto">$1,200.00</td>
+            <td class="monto">$1,200.00</td>
+            <td class="monto">$3,000.00</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="nota">
+        <strong>No incluyen pago de derechos de examen.</strong><br>
+        Costo de examen CENEVAL: $3,245.00 · Fecha límite de pago: 3 días hábiles a partir del registro.<br>
+        Sede de examen: Ciudad de México.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <strong>ISES Toluca</strong> · Escuela Profesional ISES, S.C. · Incorporada a la UAEMéx (clave 099)<br>
+  Planteles: Maquinita · Villada · Bravo · Diego Rivera · Ixtlahuaca · Santiago<br>
+  <span style="margin-top:6px; display:block; opacity:.5;">Manual de Opciones Educativas · Ciclo Agosto 2026</span>
+</footer>
+
+</body>
+</html>
